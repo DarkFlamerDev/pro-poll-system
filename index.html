@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>⚡ Community Pulse Poll</title>
+<title>🔥 DarkFlamer Next Project Poll</title>
 
 <style>
 /* ====== SAME STYLES AS BEFORE (UNCHANGED UI) ====== */
@@ -54,23 +54,24 @@ font-size:14px;letter-spacing:1px;text-align:center;}
 <body>
 <div class="container">
 <div class="card">
-<h2>🗳️ ʟᴇᴇɢᴏɴ ᴋᴀ ʟᴀᴅᴋɪʏᴏɴ ᴋᴇ ꜱᴀᴀᴛʜ ᴠʏᴀᴠʜᴀʀ ᴋᴀɪꜱᴀ ʜᴀɪ?</h2>
+<h2>🔥 DarkFlamer ka next project kya hona chahiye?</h2>
+<p style="text-align:center;opacity:.85;margin-top:-8px">Vote karo — jo jeetega, wahi banega 🚀</p>
 
 
-<button class="btn b1" onclick="vote('Ganda Vyavhar')">
-  <span>😠 ɢᴀɴᴅᴀ ᴠʏᴀᴠʜᴀʀ</span>
+<button class="btn b1" onclick="vote('Happy Restaurant v24')">
+  <span>🍽️ Happy Restaurant v24 — aur bada, aur tez</span>
 </button>
 
-<button class="btn b2" onclick="vote('Bura Vyavhar')">
-  <span>🙁 ʙᴜʀᴀ ᴠʏᴀᴠʜᴀʀ</span>
+<button class="btn b2" onclick="vote('Wedding Card New Theme')">
+  <span>💍 Wedding Card — naya luxury theme</span>
 </button>
 
-<button class="btn b3" onclick="vote('Achha Vyavhar')">
-  <span>🙂 ᴀᴄʜʜᴀ ᴠʏᴀᴠʜᴀʀ</span>
+<button class="btn b3" onclick="vote('Telegram Bot')">
+  <span>🤖 Naya Telegram Bot</span>
 </button>
 
-<button class="btn b4" onclick="vote('Pyar Karta/Karti Hu')">
-  <span>❤️ ᴍᴇ ᴛᴏ ʟᴇᴇɢᴏɴ ꜱᴇ ᴘʏᴀʀ ᴋᴀʀᴛᴀ/ᴋᴀʀᴛɪ ʜᴜ</span>
+<button class="btn b4" onclick="vote('SIP Calculator Pro')">
+  <span>⚡ SIP Calculator Pro — goal planner ke saath</span>
 </button>
 
 <p id="msg"></p>
@@ -142,10 +143,10 @@ async function loadResults(){
   const map = {};
   data.forEach(d => map[d._id] = d.count);
 
-  updateBar("r1","p1",map["Ganda Vyavhar"],total);
-  updateBar("r2","p2",map["Bura Vyavhar"],total);
-  updateBar("r3","p3",map["Achha Vyavhar"],total);
-  updateBar("r4","p4",map["Pyar Karta/Karti Hu"],total);
+  updateBar("r1","p1",map["Happy Restaurant v24"],total);
+  updateBar("r2","p2",map["Wedding Card New Theme"],total);
+  updateBar("r3","p3",map["Telegram Bot"],total);
+  updateBar("r4","p4",map["SIP Calculator Pro"],total);
 }
 
 function updateBar(barId,pId,val,total){

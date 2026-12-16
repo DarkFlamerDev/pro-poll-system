@@ -1,15 +1,7 @@
-import { MongoClient } from "mongodb";
-const client = new MongoClient(process.env.MONGODB_URI);
-
-export default async function handler(req,res){
-  await client.connect();
-  const db = client.db("pollDB");
-
-  await db.collection("settings").updateOne(
-    { name:"poll" },
-    { $set:{ closed:true } },
-    { upsert:true }
-  );
-
-  res.status(200).json({ message:"Poll closed" });
+import { loadState, saveState } from "./_store.js";
+export default async function handler(req, res) {
+  const state = await loadState();
+  state.pollOpen = false; state.closed = true;
+  await saveState(state);
+  res.json({ message: "Poll closed ⛔" });
 }
