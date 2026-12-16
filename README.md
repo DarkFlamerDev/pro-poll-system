@@ -33,3 +33,5 @@ vercel deploy
 
 **Leon** aka [DarkFlamer](https://github.com/DarkFlamerDev) 🔥
 *Code. Create. Set it on fire.*
+
+Live poll powered by a Turso database.
