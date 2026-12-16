@@ -1,4 +1,4 @@
-import { loadState, saveState } from "./_store.js";
+import { loadState, addVote } from "./_store.js";
 
 const OPTIONS = ["Happy Restaurant v24", "Wedding Card New Theme", "Telegram Bot", "SIP Calculator Pro"];
 
@@ -10,7 +10,6 @@ export default async function handler(req, res) {
   if (state.closed || !state.pollOpen) return res.status(403).json({ message: "Voting closed ⛔" });
   const ip = req.headers["x-forwarded-for"]?.split(",")[0] || req.socket?.remoteAddress || "unknown";
   if (state.votes.some((v) => v.ip === ip)) return res.status(403).json({ message: "You already voted 🚫" });
-  state.votes.push({ option, ip, createdAt: new Date().toISOString() });
-  await saveState(state);
+  await addVote(option, ip);
   res.status(200).json({ message: "Vote recorded 🚀" });
 }
